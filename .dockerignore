@@ -1,0 +1,4 @@
+# The image is toolchain-only: the checkout is bind-mounted at /devsrc and
+# the Dockerfile copies nothing but docker/stuff/.
+*
+!docker/stuff/

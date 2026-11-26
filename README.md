@@ -17,6 +17,14 @@ bin/hugo server
 
 Puis ouvrir <http://localhost:1313>.
 
+Avec Docker, sans rien installer sur l'hôte (le sous-module doit être
+initialisé) :
+
+```sh
+./docker/docker-manage.sh run    # serveur de développement, port 1313 (ou HUGO_PORT)
+./docker/docker-manage.sh test   # build complet, en échec au moindre avertissement
+```
+
 `bin/hugo` télécharge au premier lancement la version de Hugo fixée dans le
 script (vérifiée par SHA-256) et la garde dans `.cache/`. Inutile d'installer
 Hugo ; pour changer de version, modifier `bin/hugo`.

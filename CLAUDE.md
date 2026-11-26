@@ -30,6 +30,8 @@ gouvernance `main` triggers a rebuild via its deploy-hook workflow.
   hashes there, plus `min` in `hugo.toml`.
 - Ask before committing, unless the user's request already covers several
   steps including committing.
-- Since there's no test suite or CI, check `bin/hugo` builds without warnings
-  and look at the result in a browser for anything touching layouts,
-  content or CSS.
+- Since there's no test suite or CI, run `./docker/docker-manage.sh test`
+  (a `bin/hugo` build that fails on any warning) and look at the result in a
+  browser (`./docker/docker-manage.sh run`, port 1313 or `HUGO_PORT`) for
+  anything touching layouts, content or CSS. Both need the `gouvernance/`
+  submodule initialised.

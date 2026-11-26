@@ -1,0 +1,31 @@
+# Repository-specific so this stack doesn't collide with other docker/ dirs.
+name: rue-commune-web
+
+# Hugo itself comes from bin/hugo, which caches the pinned release in the
+# mounted checkout's .cache/ (shared with the host).
+services:
+  dev-base:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: compile-for-dev
+    image: rue-commune-web-dev
+    working_dir: /devsrc
+    volumes:
+      - ..:/devsrc
+
+  dev-test:
+    extends: dev-base
+    command: ["docker/stuff/test.sh"]
+
+  dev-run:
+    extends: dev-base
+    environment:
+      HUGO_PORT: ${HUGO_PORT:-1313}
+    ports:
+      - "127.0.0.1:${HUGO_PORT:-1313}:${HUGO_PORT:-1313}"
+    command: ["docker/stuff/run.sh"]
+
+  dev-sh:
+    extends: dev-base
+    command: sleep infinity
