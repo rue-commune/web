@@ -36,7 +36,10 @@ Le logo de l'association est disponible à l'adresse stable
 Pour le mettre à jour, remplacer ce fichier en conservant son nom et son
 format JPEG. Sur Cloudflare Pages, sa durée de cache est d'une heure.
 La page d'accueil le déclare aussi dans les données structurées
-`Organization` (propriété `logo`).
+`NGO`, sous-type d'`Organization` (propriété `logo`). Ces données incluent
+aussi la description de la page, l'adresse, le contact et le numéro RNA
+publiés dans les mentions légales, les profils sociaux du pied de page et
+le territoire d'action (Nantes Métropole).
 
 ## Publier une réunion du CA
 

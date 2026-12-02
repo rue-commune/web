@@ -1,5 +1,23 @@
 {{ define "head" }}
-    {{- $organization := dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.Home.Permalink "logo" ("logo.jpg" | absURL) }}
+    {{- $organization := dict
+      "@context" "https://schema.org"
+      "@type" "NGO"
+      "name" site.Title
+      "url" site.Home.Permalink
+      "logo" ("logo.jpg" | absURL)
+      "description" .Params.description
+      "email" "contact@rue-commune.org"
+      "address" (dict
+        "@type" "PostalAddress"
+        "streetAddress" "7 rue de Rieux"
+        "postalCode" "44000"
+        "addressLocality" "Nantes"
+        "addressCountry" "FR"
+      )
+      "sameAs" (slice "https://www.instagram.com/ruecommune/" "https://www.facebook.com/ruecommune/")
+      "areaServed" "Nantes Métropole"
+      "identifier" (dict "@type" "PropertyValue" "propertyID" "RNA" "value" "W442032214")
+    }}
     <script type="application/ld+json">{{ $organization | jsonify | safeJS }}</script>
     <link rel="preload" href="/assets/nantes-mobilites.webp" as="image" type="image/webp" />
 {{- end }}
