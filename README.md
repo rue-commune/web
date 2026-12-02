@@ -29,6 +29,15 @@ initialisé) :
 script (vérifiée par SHA-256) et la garde dans `.cache/`. Inutile d'installer
 Hugo ; pour changer de version, modifier `bin/hugo`.
 
+## Logo
+
+Le logo de l'association est disponible à l'adresse stable
+<https://rue-commune.org/logo.jpg>, publiée depuis `static/logo.jpg`.
+Pour le mettre à jour, remplacer ce fichier en conservant son nom et son
+format JPEG. Sur Cloudflare Pages, sa durée de cache est d'une heure.
+La page d'accueil le déclare aussi dans les données structurées
+`Organization` (propriété `logo`).
+
 ## Publier une réunion du CA
 
 Dans le dépôt `gouvernance`, ajouter `CA/AAAAMMJJ-odj.md` (ordre du jour) ou

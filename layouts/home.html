@@ -1,4 +1,6 @@
 {{ define "head" }}
+    {{- $organization := dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.Home.Permalink "logo" ("logo.jpg" | absURL) }}
+    <script type="application/ld+json">{{ $organization | jsonify | safeJS }}</script>
     <link rel="preload" href="/assets/nantes-mobilites.webp" as="image" type="image/webp" />
 {{- end }}
 
